@@ -1090,8 +1090,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 			aswm_view("https://github.com/mgks/Android-SmartWebView/blob/master/documentation/layout.md",false,asw_error_counter);
 		} else if (id == R.id.nav_support) {
 			Intent intent = new Intent(Intent.ACTION_SENDTO);
-			intent.setData(Uri.parse("mailto:welcome@tutorstudio.ru"));
-			intent.putExtra(Intent.EXTRA_SUBJECT, "Tutorstudio Help");
+			intent.setData(Uri.parse("mailto:welcome@studytool.ru"));
+			intent.putExtra(Intent.EXTRA_SUBJECT, "StudyTool Help");
 			startActivity(Intent.createChooser(intent, "Send Email"));
 		}
 
@@ -1136,20 +1136,20 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
   		e.printStackTrace();
 		}
 
-		AndroidNetworking.post("https://tutorstudio.ru/api/v1/firebase_registrations.json")
+		AndroidNetworking.post("https://studytool.ru/api/v1/firebase_registrations.json")
 			.addJSONObjectBody(jsonObject)
-			.addHeaders("Authorization", "tutorstudioFirebase")
+			.addHeaders("Authorization", "studytoolFirebase")
 			.setContentType("application/json")
 			.setPriority(Priority.MEDIUM)
 			.build()
 			.getAsJSONObject(new JSONObjectRequestListener() {
 				@Override
 				public void onResponse(JSONObject response) {
-					Log.d("TUTORSTUDIO RESPONSE", "onResponse---001: " + response);
+					Log.d("STUDYTOOL RESPONSE", "onResponse---001: " + response);
 				}
 				@Override
 				public void onError(ANError error) {
-					Log.d("TUTORSTUDIO RESPONSE ERROR", "onError---001: " + error);
+					Log.d("STUDYTOOL RESPONSE ERROR", "onError---001: " + error);
 				}
       });
   }

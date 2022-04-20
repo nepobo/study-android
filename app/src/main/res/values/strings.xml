@@ -1,5 +1,5 @@
 <resources>
-  <string name="app_name">TutorStudio</string>
+  <string name="app_name">StudyTool</string>
 	<string name="app_desc">E-learning platform.</string>
   <string name="image_view">Image View</string>
 	<string name="loading">Loading</string>
