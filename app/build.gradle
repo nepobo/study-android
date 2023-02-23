@@ -1,13 +1,13 @@
 apply plugin: 'com.android.application'
 
 android {
-	compileSdkVersion 30
+	compileSdkVersion 33
     defaultConfig {
 		applicationId 'com.studytool'
 		minSdkVersion 21
-		targetSdkVersion 30
-		versionCode 8
-		versionName '2.3'
+		targetSdkVersion 33
+		versionCode 10
+		versionName '10.0'
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 		multiDexEnabled true
 	}
