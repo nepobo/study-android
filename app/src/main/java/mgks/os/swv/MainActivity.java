@@ -88,7 +88,10 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.initialization.InitializationStatus;
 import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.android.material.navigation.NavigationView;
-import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
+
+//import com.google.firebase.iid.FirebaseInstanceId;
+
 //import com.google.zxing.integration.android.IntentIntegrator;
 //import com.google.zxing.integration.android.IntentResult;
 
@@ -1107,23 +1110,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 	}
 
 	public String fcm_token(){
-		FirebaseInstanceId.getInstance().getInstanceId().addOnSuccessListener( MainActivity.this, instanceIdResult -> {
-			fcm_token = instanceIdResult.getToken();
-				if(true_online) {
-					CookieManager cookieManager = CookieManager.getInstance();
-					cookieManager.setAcceptCookie(true);
-					cookieManager.setCookie(ASWV_URL, "FCM_TOKEN="+fcm_token);
-					Log.d("FCM_BAKED","YES");
-					String remember_token = get_cookies("remember_token");
-					//Log.d("COOKIES: ", cookieManager.getCookie(ASWV_URL));
-					Log.d("REMEMBER TOKEN", remember_token);
 
-					if (!remember_token.isEmpty() && !fcm_token.isEmpty()) {
-						sendRegistrationToServer(fcm_token, remember_token);
-					}
+		FirebaseMessaging.getInstance().getToken().addOnSuccessListener( MainActivity.this, instanceIdResult -> {
+			fcm_token = instanceIdResult;
+			if(true_online) {
+				CookieManager cookieManager = CookieManager.getInstance();
+				cookieManager.setAcceptCookie(true);
+				cookieManager.setCookie(ASWV_URL, "FCM_TOKEN="+fcm_token);
+				Log.d("FCM_BAKED","YES");
+				String remember_token = get_cookies("app_token");
+				//Log.d("COOKIES: ", cookieManager.getCookie(ASWV_URL));
+				Log.d("REMEMBER TOKEN", remember_token);
+
+				if (!remember_token.isEmpty() && !fcm_token.isEmpty()) {
+					sendRegistrationToServer(fcm_token, remember_token);
 				}
+			}
 			Log.d("REQ_FCM_TOKEN", fcm_token);
 		}).addOnFailureListener(e -> Log.d("REQ_FCM_TOKEN", "FAILED"));
+
 		return fcm_token;
 	}
 

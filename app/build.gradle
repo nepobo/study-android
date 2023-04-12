@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
 
 android {
 	compileSdkVersion 33
@@ -6,8 +7,8 @@ android {
 		applicationId 'com.studytool'
 		minSdkVersion 21
 		targetSdkVersion 33
-		versionCode 10
-		versionName '10.0'
+		versionCode 16
+		versionName '16.0'
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 		multiDexEnabled true
 	}
@@ -20,33 +21,33 @@ android {
 	productFlavors {
 	}
 	compileOptions {
-		sourceCompatibility JavaVersion.VERSION_1_8
-		targetCompatibility JavaVersion.VERSION_1_8
+		sourceCompatibility JavaVersion.VERSION_11
+		targetCompatibility JavaVersion.VERSION_11
 	}
+	namespace 'mgks.os.swv'
 }
 
 dependencies {
 	testImplementation 'junit:junit:4.13.2'
-	androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
-
+	androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 	implementation fileTree(include: ['*.jar'], dir: 'libs')
-
-	implementation platform('com.google.firebase:firebase-bom:26.0.0')
-	implementation 'com.google.firebase:firebase-core'
+	implementation platform('com.google.firebase:firebase-bom:31.3.0')
+//	implementation 'com.google.firebase:firebase-core'
 	implementation 'com.google.firebase:firebase-config'
-	implementation 'com.google.firebase:firebase-appindexing'
-	implementation 'com.google.firebase:firebase-messaging'
+//	implementation 'com.google.firebase:firebase-appindexing'
+	implementation 'com.google.firebase:firebase-messaging:23.1.2'
 	implementation 'com.google.firebase:firebase-analytics'
-
-	implementation 'com.google.android.material:material:1.4.0-alpha01'
-	implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+//	implementation 'com.google.firebase:firebase-analytics-ktx'
+	implementation 'androidx.work:work-runtime:2.8.1'
+	implementation 'com.google.android.material:material:1.9.0-alpha01'
+	implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 	implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
-	implementation 'androidx.appcompat:appcompat:1.2.0'
-	implementation 'androidx.browser:browser:1.3.0'
+	implementation 'androidx.appcompat:appcompat:1.6.1'
+	implementation 'androidx.browser:browser:1.5.0'
 
-  implementation 'com.google.android.gms:play-services-auth:19.0.0'
-	implementation 'com.google.android.gms:play-services-ads:19.7.0'
-	implementation 'com.google.android.gms:play-services-location:18.0.0'
+  implementation 'com.google.android.gms:play-services-auth:20.5.0'
+	implementation 'com.google.android.gms:play-services-ads:22.0.0'
+	implementation 'com.google.android.gms:play-services-location:21.0.1'
 
 	//implementation 'com.google.android.gms:play-services:9.6.1'
 
@@ -54,6 +55,6 @@ dependencies {
 
 }
 
-apply plugin: 'com.google.gms.google-services'
+
 
 //'mgks.os.swv'
