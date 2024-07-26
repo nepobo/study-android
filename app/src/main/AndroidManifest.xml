@@ -2,17 +2,17 @@
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
-    android:installLocation="auto">
+	android:installLocation="auto">
 
 	<uses-feature
 		android:name="android.hardware.camera"
 		android:required="false" />
 	<supports-screens
 		android:anyDensity="true"
-		android:resizeable="true"
-		android:smallScreens="true"
 		android:largeScreens="true"
 		android:normalScreens="true"
+		android:resizeable="true"
+		android:smallScreens="true"
 		android:xlargeScreens="true" />
 
 	<!-- remove permissions that your app doesn't require;
@@ -20,16 +20,21 @@
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:remove="android:maxSdkVersion" />
+	<uses-permission
+		android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+		tools:remove="android:maxSdkVersion" />
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 	<uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
 	<!-- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> -->
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<uses-permission android:name="android.permission.RECORD_AUDIO" />
 	<uses-permission android:name="android.permission.CAMERA" />
-  	<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+	<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 	<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
-	<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+	<uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+	<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
 
 	<!-- remove location.gps feature if not using permission ACCESS_FINE_LOCATION -->
 	<!--<uses-feature android:name="android.hardware.location.gps" />
@@ -39,48 +44,60 @@
 
 	<application
 		android:allowBackup="true"
+		android:hardwareAccelerated="true"
 		android:icon="@mipmap/ic_launcher"
 		android:label="@string/app_name"
+		android:requestLegacyExternalStorage="true"
 		android:supportsRtl="true"
 		android:theme="@style/SplashTheme"
-		android:hardwareAccelerated="true"
 		android:usesCleartextTraffic="true"
-		android:requestLegacyExternalStorage="true"
 		tools:ignore="AllowBackup,UnusedAttribute">
 
-		<activity
-			android:name="mgks.os.swv.SplashScreen"
-			android:label="@string/app_name"
-			android:exported="true"
-			android:screenOrientation="portrait" >
-			<intent-filter>
-				<action android:name="android.intent.action.MAIN" />
-				<category android:name="android.intent.category.LAUNCHER" />
-			</intent-filter>
-		</activity>
+<!--		<activity-->
+<!--			android:name="mgks.os.swv.SplashScreen"-->
+<!--			android:exported="true"-->
+<!--			android:label="@string/app_name"-->
+<!--			android:screenOrientation="portrait">-->
+<!--			<intent-filter>-->
+<!--				<action android:name="android.intent.action.MAIN" />-->
+<!--				<category android:name="android.intent.category.LAUNCHER" />-->
+<!--			</intent-filter>-->
+<!--		</activity>-->
 
 		<activity
+
 			android:name="mgks.os.swv.MainActivity"
-			android:exported="true"
-			android:configChanges="orientation|screenSize" >
+			android:configChanges="orientation|screenSize"
+			android:exported="true">
 			<intent-filter android:label="@string/app_name">
 				<action android:name="android.intent.action.VIEW" />
+
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
-				<data android:scheme="https"
+
+				<data
 					android:host="studytool.ru"
-					android:pathPrefix="/" />
-<!--				android:host="apps.mgks.dev"-->
-<!--				android:pathPrefix="/swv" />-->
+					android:pathPrefix="/"
+					android:scheme="https" />
+				<!--				android:host="apps.mgks.dev"-->
+				<!--				android:pathPrefix="/swv" />-->
 				<!-- if you want only a specific directory from your website to be opened in the app through external links -->
 			</intent-filter>
 			<intent-filter android:label="OpenURI">
 				<action android:name="Open_URI" />
 				<category android:name="android.intent.category.DEFAULT" />
 			</intent-filter>
+
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+
 		</activity>
 
-		<activity android:name="mgks.os.swv.ShareActivity" android:exported="true">
+		<activity
+			android:name="mgks.os.swv.ShareActivity"
+			android:exported="true">
 			<intent-filter android:label="Share">
 				<action android:name="android.intent.action.SEND" />
 				<category android:name="android.intent.category.DEFAULT" />
@@ -90,7 +107,9 @@
 		</activity>
 
 		<!--<receiver android:name=".NotificationPausePlay" />-->
-		<service android:name="mgks.os.swv.Firebase" android:exported="true">
+		<service
+			android:name="mgks.os.swv.Firebase"
+			android:exported="true">
 			<intent-filter>
 				<action android:name="com.google.firebase.MESSAGING_EVENT" />
 				<action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
@@ -98,14 +117,15 @@
 		</service>
 
 		<meta-data
-      android:name="com.google.firebase.messaging.default_notification_icon"
-      android:resource="@drawable/ic_stat_name" />
+			android:name="com.google.firebase.messaging.default_notification_icon"
+			android:resource="@drawable/ic_stat_name" />
 		<meta-data
 			android:name="com.google.android.gms.version"
 			android:value="@integer/google_play_services_version" />
 		<meta-data
 			android:name="com.google.android.gms.ads.APPLICATION_ID"
-			android:value="@string/app_id"/>
+			android:value="@string/app_id" />
+
 		<property
 			android:name="android.adservices.AD_SERVICES_CONFIG"
 			android:resource="@xml/gma_ad_services_config"
