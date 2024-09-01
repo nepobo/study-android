@@ -8,7 +8,7 @@ android {
 		minSdkVersion 21
 		targetSdk 34
 		versionCode 21
-		versionName '21.0'
+		versionName '21.1'
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 		multiDexEnabled true
 		setProperty("archivesBaseName", applicationId + "-" + defaultConfig.versionName) //

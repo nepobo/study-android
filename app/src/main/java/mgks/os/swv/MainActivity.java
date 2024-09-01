@@ -310,6 +310,18 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 		// method can be called by androidapp.print(String)"
 		// load your data from the URL in web view
 
+		// ask permission for post_notification
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			if (ActivityCompat.checkSelfPermission(this,Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+
+				requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
+
+			}
+			else {
+				// repeat the permission or open app details
+			}
+		}
+
 		// requesting new FCM token; updating final cookie variable
 		fcm_token(1);
 		Log_d(LOG_TAG, "onCreate---030:");
@@ -1281,7 +1293,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
 				@Override
 				public void onError(ANError error) {
-					Log.d("STUDYTOOL RESPONSE ERROR", "onError---001: " + error);
+					Log.d("STUDYTL RESPONSE ERROR", "onError---001: " + error);
 				}
 			});
 	}
@@ -1432,6 +1444,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 	//Checking if users allowed the requested permissions or not
 	@Override
 	public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 		if (requestCode == 1) {
 			if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
 				get_location();
