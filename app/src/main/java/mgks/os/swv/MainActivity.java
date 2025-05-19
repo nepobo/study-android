@@ -474,6 +474,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 		asw_view.setVerticalScrollBarEnabled(false);
 		asw_view.setWebViewClient(new Callback());
 
+		 // Handle incoming intents
+		handleIntent(getIntent());
+
 		//Reading incoming intents
 		Intent read_int = getIntent();
 		Log.d("INTENT", read_int.toUri(0));
@@ -1536,5 +1539,26 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 		asw_view.restoreState(savedInstanceState);
 	}
 
+	@Override
+	protected void onNewIntent(Intent intent) {
+		super.onNewIntent(intent);
+		setIntent(intent);
+		handleIntent(intent);
+	}
 
+	private void handleIntent(Intent intent) {
+		String action = intent.getAction();
+		Uri data = intent.getData();
+
+		if (Intent.ACTION_VIEW.equals(action) && data != null) {
+			String url = data.toString();
+			// Log the received URL
+			Log.d("DeepLink", "Deep link received: " + url);
+
+			// Load the URL in your WebView
+			if (asw_view != null) {
+				asw_view.loadUrl(url);
+			}
+		}
+	}
 }

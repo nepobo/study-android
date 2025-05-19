@@ -53,44 +53,34 @@
 		android:usesCleartextTraffic="true"
 		tools:ignore="AllowBackup,UnusedAttribute">
 
-<!--		<activity-->
-<!--			android:name="mgks.os.swv.SplashScreen"-->
-<!--			android:exported="true"-->
-<!--			android:label="@string/app_name"-->
-<!--			android:screenOrientation="portrait">-->
-<!--			<intent-filter>-->
-<!--				<action android:name="android.intent.action.MAIN" />-->
-<!--				<category android:name="android.intent.category.LAUNCHER" />-->
-<!--			</intent-filter>-->
-<!--		</activity>-->
-
 		<activity
-
 			android:name="mgks.os.swv.MainActivity"
 			android:configChanges="orientation|screenSize"
 			android:exported="true">
-			<intent-filter android:label="@string/app_name">
-				<action android:name="android.intent.action.VIEW" />
-				<category android:name="android.intent.category.DEFAULT" />
-				<category android:name="android.intent.category.BROWSABLE" />
-				<data
-					android:host="studytool.ru"
-					android:pathPrefix="/"
-					android:scheme="https" />
-				<!--				android:host="apps.mgks.dev"-->
-				<!--				android:pathPrefix="/swv" />-->
-				<!-- if you want only a specific directory from your website to be opened in the app through external links -->
-			</intent-filter>
-			<intent-filter android:label="OpenURI">
-				<action android:name="Open_URI" />
-				<category android:name="android.intent.category.DEFAULT" />
-			</intent-filter>
+				<!-- Main launcher intent filter -->
+				<intent-filter>
+					<action android:name="android.intent.action.MAIN" />
+					<category android:name="android.intent.category.LAUNCHER" />
+				</intent-filter>
 
-			<intent-filter>
-				<action android:name="android.intent.action.MAIN" />
-				<category android:name="android.intent.category.LAUNCHER" />
-			</intent-filter>
+				<!-- Deep linking support for studytool.ru domain -->
+				<intent-filter android:autoVerify="true">
+					<action android:name="android.intent.action.VIEW" />
+					<category android:name="android.intent.category.DEFAULT" />
+					<category android:name="android.intent.category.BROWSABLE" />
 
+					<!-- Handle both http and https schemes for all subdomain variations -->
+					<data android:scheme="http" android:host="studytool.ru" />
+					<data android:scheme="https" android:host="studytool.ru" />
+					<data android:scheme="http" android:host="www.studytool.ru" />
+					<data android:scheme="https" android:host="www.studytool.ru" />
+				</intent-filter>
+
+				<!-- Support for internal "Open_URI" action -->
+				<intent-filter android:label="OpenURI">
+					<action android:name="Open_URI" />
+					<category android:name="android.intent.category.DEFAULT" />
+				</intent-filter>
 		</activity>
 
 		<activity
