@@ -7,8 +7,8 @@ android {
 		applicationId 'com.studytool'
 		minSdkVersion 21
 		targetSdk 34
-		versionCode 21
-		versionName '21.1'
+		versionCode 22
+		versionName '22'
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 		multiDexEnabled true
 		setProperty("archivesBaseName", applicationId + "-" + defaultConfig.versionName) //
