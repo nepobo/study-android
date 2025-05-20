@@ -74,6 +74,12 @@
 					<data android:scheme="https" android:host="studytool.ru" />
 					<data android:scheme="http" android:host="www.studytool.ru" />
 					<data android:scheme="https" android:host="www.studytool.ru" />
+					<!-- Добавляем патерн для всех путей -->
+					<data android:pathPattern=".*" />
+					<!-- Явно указываем пути, которые могут использоваться в мессенджерах -->
+					<data android:pathPattern="/news_items" />
+<!--
+-->
 				</intent-filter>
 
 				<!-- Support for internal "Open_URI" action -->

@@ -474,7 +474,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 		asw_view.setVerticalScrollBarEnabled(false);
 		asw_view.setWebViewClient(new Callback());
 
-		 // Handle incoming intents
+		// Handle incoming intents
 		handleIntent(getIntent());
 
 		//Reading incoming intents
@@ -1542,7 +1542,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 	@Override
 	protected void onNewIntent(Intent intent) {
 		super.onNewIntent(intent);
-		setIntent(intent);
 		handleIntent(intent);
 	}
 

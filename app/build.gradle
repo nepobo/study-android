@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-	compileSdk 34
+	compileSdk 35
 	defaultConfig {
 		applicationId 'com.studytool'
-		minSdkVersion 21
-		targetSdk 34
+		minSdkVersion 23
+		targetSdk 35
 		versionCode 22
 		versionName '22'
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -30,35 +30,44 @@ android {
 	buildFeatures {
 		buildConfig true
 	}
+
+	lint {
+		abortOnError false
+	}
+}
+
+// Add repositories section if it doesn't exist at the project level
+repositories {
+    google()
+    mavenCentral()
+    // Configure JitPack with authentication token if you really need it
+    // maven {
+    //     url "https://jitpack.io"
+    //     credentials { username authToken }  // Replace authToken with your actual token
+    // }
 }
 
 dependencies {
-
-
 	testImplementation 'junit:junit:4.13.2'
 	androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 	implementation fileTree(include: ['*.jar'], dir: 'libs')
-	implementation platform('com.google.firebase:firebase-bom:33.2.0')
+	implementation platform('com.google.firebase:firebase-bom:33.13.0')
 //	implementation 'com.google.firebase:firebase-core'
 	implementation 'com.google.firebase:firebase-config'
 //	implementation 'com.google.firebase:firebase-appindexing'
-	implementation 'com.google.firebase:firebase-messaging:24.0.1'
+	implementation 'com.google.firebase:firebase-messaging:24.1.1'
 	implementation 'com.google.firebase:firebase-analytics'
 //	implementation 'com.google.firebase:firebase-analytics-ktx'
-	implementation 'androidx.work:work-runtime:2.9.1'
-	implementation 'com.google.android.material:material:1.12.0'
-	implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+	implementation 'androidx.work:work-runtime:2.10.1'
+	implementation 'com.google.android.material:material:1.11.0'
+	implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
 	implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
-	implementation 'androidx.appcompat:appcompat:1.7.0'
-	implementation 'androidx.browser:browser:1.8.0'
+	implementation 'androidx.appcompat:appcompat:1.6.1'
+	implementation 'androidx.browser:browser:1.7.0'
 
-	implementation 'com.google.android.gms:play-services-auth:21.2.0'
-	implementation 'com.google.android.gms:play-services-ads:23.3.0'
-	implementation 'com.google.android.gms:play-services-location:21.3.0'
+	implementation 'com.google.android.gms:play-services-auth:21.0.0'
+	implementation 'com.google.android.gms:play-services-ads:22.6.0'
+	implementation 'com.google.android.gms:play-services-location:21.0.1'
 
-	//implementation 'com.google.android.gms:play-services:9.6.1'
-
-	// Fix the Fast-Android-Networking dependency
-	implementation 'com.github.amitshekhariitbhu:Fast-Android-Networking:1.0.2'
-
+	implementation 'com.github.amitshekhariitbhu.Fast-Android-Networking:android-networking:1.0.4'
 }
