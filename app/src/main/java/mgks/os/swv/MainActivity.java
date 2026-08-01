@@ -700,7 +700,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 					@Override
 					public void run() {
 						Log.d(TAG, request.getOrigin().toString());
-						if (request.getOrigin().toString().equals("https://meeting.altfay.com/")) {
+						if (request.getOrigin().toString().equals("https://meeting.studytool.online/")) {
 							Log.d(TAG, "GRANTED");
 							request.grant(request.getResources());
 						} else {
@@ -837,7 +837,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
 			get_location();
 			Log_d(LOG_TAG, "onPageStarted---010: ");
-			if (url.contains("meeting.altfay.com")) {
+			if (url.contains("meeting.studytool.online")) {
 				String[] perms = {Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS};
 
 				//Checking for mic and camera permissions

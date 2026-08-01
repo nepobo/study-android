@@ -39,7 +39,7 @@ class SmartWebView {
 	static String ASWV_SHARE_URL      = ASWV_URL + "?share=";                       // URL where you process external content shared with the app
 
 	// domains allowed to be opened inside webview
-	static String ASWV_EXC_LIST       = "meeting.altfay.com, storage.studytool.ru, video.studytool.ru, mpi.mkb.ru, nf.studytool.ru";       //separate domains with a comma (,)
+	static String ASWV_EXC_LIST       = "meeting.studytool.online, storage.studytool.ru, video.studytool.ru, mpi.mkb.ru, nf.studytool.ru";       //separate domains with a comma (,)
 
 	// custom user agent defaults
 	static boolean POSTFIX_USER_AGENT       = true;         // set to true to append USER_AGENT_POSTFIX to user agent
